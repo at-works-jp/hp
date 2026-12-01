@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スタバのWi-Fiが1時間で切れるのを自動でつなぎ直すChrome拡張｜カフェWi-Fi 自動再接続</title>
+<link rel="canonical" href="https://at-works.mendomilab.com/cafe-wifi/">
+<meta name="description" content="スターバックスの無料Wi-Fi（at_STARBUCKS_Wi2）は1時間で切れます。切れたのを見つけて同意のボタンを押し直し1〜4秒でつなぎ直すChrome拡張です。最初の3回は無料で試せます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="カフェWi-Fi 自動再接続｜1時間で切れるWi-Fiを自動でつなぎ直すChrome拡張">
+<meta property="og:description" content="切れたのを見つけて同意のボタンを押し直し1〜4秒でつなぎ直します。最初の3回は無料。">
+<meta property="og:url" content="https://at-works.mendomilab.com/cafe-wifi/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"カフェWi-Fi 自動再接続","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS（PC版のGoogle Chrome）","url":"https://at-works.mendomilab.com/cafe-wifi/","offers":[{"@type":"Offer","name":"買い切り","price":"1980","priceCurrency":"JPY"},{"@type":"Offer","name":"30日プラン","price":"300","priceCurrency":"JPY"}],"publisher":{"@type":"Organization","name":"A&T Works","url":"https://at-works.mendomilab.com/"}}</script>
+<style>
+  :root{ --bg:#FAF9F6; --ink:#1F1F1F; --muted:#6A6A6A; --line:#E6E2DA; --accent:#E0702B; --green:#1E6B4F; --soft:#EEF5F1;
+    --font:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.85; }
+  .wrap{ max-width:720px; margin:0 auto; padding:0 20px; }
+  header{ border-bottom:1px solid var(--line); }
+  header .wrap{ height:56px; display:flex; align-items:center; }
+  header a{ font-weight:700; letter-spacing:.12em; font-size:14px; text-decoration:none; color:var(--ink); }
+  header a span{ color:var(--accent); }
+  main{ padding:40px 0 56px; }
+  .kicker{ color:var(--green); font-weight:700; font-size:14px; margin:0 0 6px; }
+  h1{ font-size:26px; line-height:1.45; margin:0 0 14px; }
+  h2{ font-size:20px; line-height:1.5; margin:40px 0 10px; padding-top:8px; border-top:1px solid var(--line); }
+  .lead{ font-size:17px; margin:0 0 20px; }
+  .box{ background:var(--soft); border-radius:14px; padding:16px 18px; margin:18px 0; }
+  .cta{ display:block; text-align:center; background:var(--green); color:#fff; text-decoration:none; font-weight:700; border-radius:12px; padding:14px; margin:20px 0 6px; }
+  .cta.off{ background:#9DB5AA; pointer-events:none; }
+  .note{ color:var(--muted); font-size:14px; }
+  table{ width:100%; border-collapse:collapse; font-size:15px; }
+  th,td{ text-align:left; vertical-align:top; padding:12px 10px; border-bottom:1px solid var(--line); }
+  th{ width:36%; font-weight:700; color:#333; }
+  ol,ul{ padding-left:1.3em; }
+  li{ margin:4px 0; }
+  dt{ font-weight:700; margin-top:16px; }
+  dd{ margin:4px 0 0; }
+  a{ color:inherit; }
+  footer{ border-top:1px solid var(--line); padding:24px 0 40px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/">A<span>&amp;</span>T WORKS</a></div></header>
+<main><div class="wrap">
+  <p class="kicker">Chrome拡張（Windows・Mac）</p>
+  <h1>スタバのWi-Fiが1時間で切れても<br>そのまま作業を続けられます</h1>
+  <p class="lead">「カフェWi-Fi 自動再接続」は、カフェの無料Wi-Fiが時間切れで切れたのを見つけて同意のボタンを押し直し、自動でつなぎ直すChromeの拡張機能です。</p>
+
+  <a class="cta off" id="storeBtn" href="#">Chromeウェブストアで公開の準備中です</a>
+  <p class="note" style="text-align:center">最初の3回は無料で試せます</p>
+
+  <h2>こんなことで困っていませんか</h2>
+  <ul>
+    <li>スタバで作業していると1時間でWi-Fiが切れる</li>
+    <li>切れるたびにログイン画面を開いて同意のボタンを押し直している</li>
+    <li>オンライン会議やアップロードの途中で切れて困ったことがある</li>
+    <li>スマホのテザリングでギガを使いたくない</li>
+  </ul>
+  <p>スターバックスの無料Wi-Fi（at_STARBUCKS_Wi2）は1時間ごとにつなぎ直すしくみです。回数の上限はないので、押し直せば何度でも使えます。この「押し直す」を拡張が代わりにやります。</p>
+
+  <h2>できること</h2>
+  <ol>
+    <li><b>切れたのを見つける</b>：つながっているかを定期的に確かめます。</li>
+    <li><b>同意のボタンを押してつなぎ直す</b>：ログイン画面を開き、ボタンが出た瞬間に押します。</li>
+    <li><b>止まる時間は1〜4秒</b>：作り手がスタバで何度もはかった値です。作業していて気づかないくらいで戻ります。</li>
+  </ol>
+
+  <h2>作り込みとテスト</h2>
+  <p>作り手がよくスタバで作業していて、一瞬でも切れるのが嫌で作りました。最初は戻るまでに時間がかかることがありました。そこでつなぎ直すまでの流れを1つずつ時刻で記録する版を作り、どこで待っているのかを調べて直しました。WindowsとMacの両方で、実際のお店でくり返し確かめています。</p>
+
+  <h2>勝手に押しすぎないしくみ</h2>
+  <p>同意のボタンの先には規約があります。人の代わりに押すものなので、次の3つを入れています。</p>
+  <div class="box"><ul style="margin:0">
+    <li>ボタンを押す代行は、最初に本人がオンにしたときだけ動きます</li>
+    <li>規約の文章が変わったときは押さずに知らせます</li>
+    <li>30分以上止まっていたあとは、最初の1回を本人が押します</li>
+  </ul></div>
+
+  <h2>料金</h2>
+  <table>
+    <tr><th>お試し</th><td>自動のつなぎ直しを3回まで無料で使えます</td></tr>
+    <tr><th>30日プラン</th><td>300円（1回払い・自動で更新しません・お一人様1回まで）</td></tr>
+    <tr><th>買い切り</th><td>1,980円</td></tr>
+    <tr><th>30日プランから買い切りへ</th><td>1,780円（30日プランと合わせて2,080円）</td></tr>
+  </table>
+  <p class="note">デジタル商品のため、購入後の返金はしていません。購入の前に無料の3回で、ご自分のパソコンといつものお店で動くことを確かめてください。くわしくは<a href="tokushoho.html">特定商取引法に基づく表記</a>をごらんください。</p>
+
+  <h2>よくある質問</h2>
+  <dl>
+    <dt>どのお店で使えますか？</dt>
+    <dd>動作を確かめているのはスターバックスのWi-Fi（at_STARBUCKS_Wi2）です。ほかのお店は確かめていないので、無料の3回で動くかを試してください。</dd>
+    <dt>スマホで使えますか？</dt>
+    <dd>使えません。PC版のGoogle Chrome（Windows・Mac）向けです。</dd>
+    <dt>入力した内容や見たページを集めますか？</dt>
+    <dd>集めません。中身を読むのはWi-Fiのログイン画面だけで、ふだん見ているページや閲覧の履歴は読みません。切れた時刻などの記録はパソコンの中だけに保存し、作り手には送りません。くわしくは<a href="privacy.html">プライバシーポリシー</a>をごらんください。</dd>
+    <dt>お店のしくみが変わったらどうなりますか？</dt>
+    <dd>Wi-FiのログインやChromeのしくみが変わると、使えなくなることや対応までお時間をいただくことがあります。</dd>
+    <dt>問い合わせ先は？</dt>
+    <dd><a href="mailto:takagi.tsutomu.works@gmail.com">takagi.tsutomu.works@gmail.com</a> までご連絡ください。</dd>
+  </dl>
+
+  <p class="note" style="margin-top:32px">スターバックスおよびWi2の公式製品・推奨製品ではありません。スターバックスはスターバックス・コーポレーションの商標です。</p>
+  <p class="note"><a href="privacy.html">プライバシーポリシー</a>　<a href="tokushoho.html">特定商取引法に基づく表記</a></p>
+</div></main>
+<footer><div class="wrap">運営：<a href="/">A&amp;T Works</a>（高木 務）</div></footer>
+</body>
+</html>
